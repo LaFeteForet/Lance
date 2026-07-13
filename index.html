@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Lance - Pong - Fête Forêt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page active" id="page0">
+  <img src="logo_la_fete.png" alt="Logo Fête" id="logoPage0">
+  <div class="photo-gallery">
+    <img src="Photo1.png" alt="Photo1">
+    <img src="Photo2.png" alt="Photo2">
+    <img src="Photo3.png" alt="Photo3">
+  </div>
+  <button class="nextBtn" onclick="goTo('accueil')">Suivant →</button>
+</div>
+
+<div class="page" id="accueil">
+  <div class="logo-zone">
+    <img id="logo" src="logo_la_fete.png" alt="Logo Fête Forêt">
+    <h1 id="titreJeu">Lance - Pong</h1>
+    <p class="regle-jeu">Bienvenue dans l'univers de la Fête Forêt</p>
+  </div>
+  <div class="accueil-buttons">
+    <button onclick="goTo('modeJeux')">Mode de jeu +</button>
+    <button onclick="openPDF()">Règles</button>
+    <button onclick="startTournament()">Tournois</button>
+  </div>
+</div>
+
+<div class="page" id="modeJeux">
+  <h3>Choisissez un mode</h3>
+  <div class="mode-buttons">
+    <button onclick="goTo('compteurPoints')">Compteur de points</button>
+    <button onclick="goTo('lancePongPlus')">Lance - Pong +</button>
+  </div>
+  <button class="backBtn" onclick="goTo('accueil')">←</button>
+</div>
+
+<div class="page" id="compteurPoints">
+  <h1 style="color: var(--main-color);">Compteur de points</h1>
+  <div class="teams">
+    <div class="team c-team">
+      <h4>Équipe 1</h4>
+      <div class="score" id="s1">0</div>
+      <div class="score-controls">
+        <button onclick="add(1,1)">+</button>
+        <button onclick="add(1,-1)">-</button>
+      </div>
+      <div class="score-input-btn">
+        <input type="number" id="input1" placeholder="Score">
+        <button onclick="addInput(1)">Valider</button>
+      </div>
+    </div>
+    <div class="team c-team">
+      <h4>Équipe 2</h4>
+      <div class="score" id="s2">0</div>
+      <div class="score-controls">
+        <button onclick="add(2,1)">+</button>
+        <button onclick="add(2,-1)">-</button>
+      </div>
+      <div class="score-input-btn">
+        <input type="number" id="input2" placeholder="Score">
+        <button onclick="addInput(2)">Valider</button>
+      </div>
+    </div>
+  </div>
+  <button class="backBtn" onclick="goTo('modeJeux')">←</button>
+</div>
+
+<div class="page" id="lancePongPlus">
+  <h2 style="color: white; background: rgba(0,0,0,0.6); padding: 5px 15px; border-radius: 10px;">Lance - Pong +</h2>
+  
+  <div class="bonus-container">
+    <div class="bonus-block">
+      <h3>Équipe 1</h3>
+      <div class="icons-list">
+        <button class="bonus-btn" id="b1-1" onclick="useBonus(1, 1)" title="Enlève deux verres">
+          <img src="icone1.png" alt="Enlève 2 verres" class="bonus-icon">
+          <span>Enlève 2 verres</span>
+        </button>
+        <button class="bonus-btn" id="b1-2" onclick="useBonus(1, 2)" title="Oblige l'adversaire à tirer les yeux fermés">
+          <img src="icone2.png" alt="Yeux fermés" class="bonus-icon">
+          <span>Yeux fermés</span>
+        </button>
+        <button class="bonus-btn" id="b1-3" onclick="useBonus(1, 3)" title="Tire deux fois de suite">
+          <img src="icone3.png" alt="Tire 2 fois" class="bonus-icon">
+          <span>Tire 2 fois</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="bonus-block">
+      <h3>Équipe 2</h3>
+      <div class="icons-list">
+        <button class="bonus-btn" id="b2-1" onclick="useBonus(2, 1)" title="Enlève deux verres">
+          <img src="icone1.png" alt="Enlève 2 verres" class="bonus-icon">
+          <span>Enlève 2 verres</span>
+        </button>
+        <button class="bonus-btn" id="b2-2" onclick="useBonus(2, 2)" title="Oblige l'adversaire à tirer les yeux fermés">
+          <img src="icone2.png" alt="Yeux fermés" class="bonus-icon">
+          <span>Yeux fermés</span>
+        </button>
+        <button class="bonus-btn" id="b2-3" onclick="useBonus(2, 3)" title="Tire deux fois de suite">
+          <img src="icone3.png" alt="Tire 2 fois" class="bonus-icon">
+          <span>Tire 2 fois</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <button class="reset-bonus" onclick="resetBonus()">Réinitialiser les bonus</button>
+  <button class="backBtn" onclick="goTo('modeJeux')">←</button>
+</div>
+
+<div class="page" id="tournament">
+  <h3>Tournoi</h3>
+  <div id="tournamentBracket" class="tournament-container"></div>
+  <button class="backBtn" onclick="goTo('accueil')">←</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
